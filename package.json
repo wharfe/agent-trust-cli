@@ -1,0 +1,59 @@
+{
+  "name": "agent-trust-cli",
+  "version": "0.1.0",
+  "description": "Unified CLI for Agent Trust Suite — demo, verify, and inspect trust artifacts",
+  "type": "module",
+  "bin": {
+    "agent-trust": "dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "fixtures"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "agent",
+    "trust",
+    "verification",
+    "multi-agent",
+    "mcp",
+    "a2a",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wharfe/agent-trust-cli.git"
+  },
+  "homepage": "https://github.com/wharfe/agent-trust-cli",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "js-yaml": "^4.1.1",
+    "trustbundle": "^0.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.0.3",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^4.0.0"
+  }
+}
